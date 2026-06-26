@@ -62,7 +62,7 @@ export function VideoShowcaseSection() {
   };
 
   return (
-    <section ref={sectionRef} className="relative min-h-screen overflow-hidden">
+    <section ref={sectionRef} className="relative min-h-[70vh] overflow-hidden md:min-h-[80vh]">
       <video
         ref={videoRef}
         autoPlay
@@ -93,7 +93,7 @@ export function VideoShowcaseSection() {
                 transition={{ duration: 0.6, ease: stagger, delay: 0.1 }}
                 className="h-[1px] w-12 origin-right bg-white/20"
               />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-white/50">
+              <span className="text-base font-semibold uppercase tracking-[0.2em] text-white/50">
                 FEI Capabilities
               </span>
               <motion.span
@@ -166,29 +166,21 @@ export function VideoShowcaseSection() {
         transition={{ duration: 0.5, ease: stagger, delay: 1 }}
         className="absolute bottom-0 left-0 right-0 z-10 border-t border-white/10 bg-black/40 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 md:px-10 lg:px-12">
-          <div className="flex items-center gap-6 divide-x divide-white/10 text-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-4 md:px-10 lg:px-12">
+          <div className="flex items-center justify-center gap-8 text-sm md:gap-16">
             <div className="flex items-center gap-2">
               <span className="text-lg font-bold text-white">60+</span>
               <span className="text-white/50">Years in Business</span>
             </div>
-            <div className="flex items-center gap-2 pl-6">
+            <div className="flex items-center gap-2">
               <span className="text-lg font-bold text-white">500+</span>
               <span className="text-white/50">Products & Solutions</span>
             </div>
-            <div className="hidden items-center gap-2 pl-6 sm:flex">
+            <div className="hidden items-center gap-2 sm:flex">
               <span className="text-lg font-bold text-white">4</span>
               <span className="text-white/50">Business Divisions</span>
             </div>
           </div>
-
-          <button
-            onClick={togglePlay}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/60 transition-colors hover:border-white/40 hover:text-white"
-            aria-label={isPlaying ? "Pause video" : "Play video"}
-          >
-            {isPlaying ? <Pause size={14} /> : <Play size={14} />}
-          </button>
         </div>
       </motion.div>
     </section>

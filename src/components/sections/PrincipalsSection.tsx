@@ -25,22 +25,22 @@ export function PrincipalsSection({ principals }: PrincipalsSectionProps) {
   const isVisible = useIntersectionObserver(sectionRef, { threshold: 0.1 });
 
   return (
-    <section ref={sectionRef} className="bg-white py-20 md:py-28">
-      <div className="mx-auto max-w-7xl px-6 md:px-10 lg:px-12">
+    <section ref={sectionRef} className="bg-white">
+      <div className="mx-auto max-w-7xl px-6 py-16 md:px-10 md:py-20 lg:px-12">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isVisible ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           className="text-center"
         >
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent-red">
-            <span className="h-px w-6 bg-accent-red/50" />
+          <span className="inline-flex items-center gap-3 text-2xl font-bold uppercase tracking-wide text-accent-red md:text-3xl">
+            <span className="h-0.5 w-8 bg-accent-red/50" />
             Global Partnerships
-            <span className="h-px w-6 bg-accent-red/50" />
+            <span className="h-0.5 w-8 bg-accent-red/50" />
           </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-text-primary md:text-4xl">
+          <p className="mt-3 text-lg font-semibold tracking-tight text-text-secondary md:text-xl">
             Trusted International Principals
-          </h2>
+          </p>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-text-secondary">
             We represent world-leading manufacturers to bring global technology
             to Pakistan.
