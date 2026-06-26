@@ -69,21 +69,27 @@ export const METRICS = [
 
 export const WHY_FEI = [
   {
-    title: "In-House R&D Lab",
+    title: "In-house Research Lab",
     description:
-      "400+ formulations developed annually by our in-house team of food technologists and flavor experts.",
+      "FEI takes pride in the extensive R&D that is carried by in-house researchers round the clock, who come up with new and innovative ways to develop and create food ingredients, flavors and colors for our clients.",
     icon: "FlaskConical",
   },
   {
-    title: "Certified Production",
+    title: "Local Flavor Blending Facility",
     description:
-      "ISO 9001:2015, FSSC 22000, and HALAL certified facility ensuring global quality standards.",
+      "A local flavor blending facility that enables us to cater our clients according to their requirements and create customized flavors that are unique to the market and provides an edge to the final product in terms of taste, aroma and real feel when consumed.",
+    icon: "FlaskRound",
+  },
+  {
+    title: "Quality Certified Production Facility",
+    description:
+      "We are certified by the World's renowned quality assurance bodies that includes: ISO 9001:2015, FSSC 22000, and HALAL certified facility ensuring global quality standards.",
     icon: "ShieldCheck",
   },
   {
-    title: "Pan-Pakistan Support",
+    title: "Reliable After Sales Support",
     description:
-      "Engineers stationed in Karachi, Lahore, and Multan. Committed 48-hour service SLA.",
+      "An expert technical support team is ready at all times at Far Eastern Impex to respond to any customer query and resolve it at their earliest priority. We believe that a customer should be dealt with courtesy even after the sale is made.",
     icon: "Headphones",
   },
 ] as const;
