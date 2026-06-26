@@ -209,7 +209,7 @@ export function HeroSection({
                   {slide.accentLabel}
                 </span>
 
-                <h1 className="mt-7 text-balance text-4xl font-bold leading-[1.08] tracking-tight text-text-primary md:mt-8 md:text-5xl lg:text-6xl">
+                <h1 className="mt-7 text-balance text-3xl font-bold leading-[1.08] tracking-tight text-text-primary md:mt-8 md:text-5xl lg:text-6xl">
                   {slide.headline}
                 </h1>
 

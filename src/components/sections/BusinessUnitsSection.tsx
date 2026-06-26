@@ -120,8 +120,8 @@ export function BusinessUnitsSection({ units }: BusinessUnitsSectionProps) {
             </motion.div>
           </div>
 
-          <div className="mx-auto max-w-7xl px-6 pt-8 pb-0 md:px-10 lg:px-12">
-            <div className="flex flex-nowrap justify-center gap-1.5 overflow-x-auto scrollbar-none">
+          <div className="mx-auto max-w-7xl px-6 py-10 md:px-10 lg:px-12 md:py-12">
+            <div className="flex flex-col gap-1 md:flex-row md:justify-center md:gap-1.5">
               {units.map((unit, i) => {
                 const isActive = i === active;
                 const accent = UNIT_ACCENTS[unit.id] ?? "#C41230";
@@ -130,19 +130,25 @@ export function BusinessUnitsSection({ units }: BusinessUnitsSectionProps) {
                     key={unit.id}
                     onClick={() => setActive(i)}
                     className={cn(
-                      "shrink-0 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all duration-250 md:px-6 md:text-sm",
-                      isActive ? "text-white shadow-sm" : "bg-white/70 text-text-muted backdrop-blur-sm hover:text-text-primary",
+                      "relative flex items-center gap-3 border-b border-brand-border/50 px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider transition-all duration-300 last:border-b-0 md:shrink-0 md:rounded-full md:border-0 md:px-6 md:py-2.5 md:text-sm",
+                      isActive
+                        ? "text-accent-red md:text-white md:shadow-sm"
+                        : "text-text-muted hover:text-text-primary md:bg-white/70 md:text-text-muted md:backdrop-blur-sm md:hover:text-text-primary",
                     )}
                     style={isActive ? { backgroundColor: accent } : undefined}
                   >
+                    {isActive && (
+                      <motion.div
+                        layoutId="bu-tab-indicator"
+                        className="absolute left-0 top-0 h-full w-0.5 bg-accent-red md:hidden"
+                        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+                      />
+                    )}
                     {unit.title}
                   </button>
                 );
               })}
             </div>
-          </div>
-
-          <div className="mx-auto max-w-7xl px-6 py-10 md:px-10 lg:px-12 md:py-12">
             <AnimatePresence mode="wait">
                 <motion.div
                   key={active}

@@ -48,7 +48,7 @@ export function WhyFEISection({ items }: WhyFEISectionProps) {
   }, [active, loaded]);
 
   return (
-    <section ref={sectionRef} className="bg-white pb-16 md:pb-28">
+    <section ref={sectionRef} className="bg-white pb-8 md:pb-16">
       <div className="relative flex flex-col border-y border-brand-border shadow-sm">
         {Object.entries(TAB_IMAGES).map(([key, url]) => {
           const idx = Number(key);
@@ -94,7 +94,7 @@ export function WhyFEISection({ items }: WhyFEISectionProps) {
                     key={item.title}
                     onClick={() => setActive(i)}
                     className={cn(
-                      "relative flex flex-1 items-center gap-3 border-b border-brand-border/50 px-5 py-4 text-left text-xs font-semibold uppercase tracking-wider transition-all duration-300 last:border-b-0 md:px-6 md:py-5 md:text-sm",
+                      "relative flex flex-1 items-center justify-center gap-1.5 border-b border-brand-border/50 px-2 py-3 text-left text-[10px] font-semibold uppercase tracking-wider transition-all duration-300 last:border-b-0 md:justify-start md:gap-3 md:px-6 md:py-5 md:text-sm",
                       isActive
                         ? "text-accent-red"
                         : "text-text-muted hover:text-text-primary",

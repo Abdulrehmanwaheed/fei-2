@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="border-t border-brand-border/50 bg-brand-night text-text-inverse">
       <div className="content-width py-16">
-        <div className="grid gap-12 md:grid-cols-4">
+        <div className="grid gap-8 md:grid-cols-4 md:gap-12">
           <div className="space-y-4">
             <span className="text-lg font-bold">{SITE.name}</span>
             <p className="text-sm leading-relaxed text-text-inverse/70">

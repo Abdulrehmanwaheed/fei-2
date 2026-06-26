@@ -93,7 +93,7 @@ export function VideoShowcaseSection() {
                 transition={{ duration: 0.6, ease: stagger, delay: 0.1 }}
                 className="h-[1px] w-12 origin-right bg-white/20"
               />
-              <span className="text-base font-semibold uppercase tracking-[0.2em] text-white/50">
+              <span className="text-sm font-semibold uppercase tracking-widest text-white/50 md:text-base md:tracking-[0.2em]">
                 FEI Capabilities
               </span>
               <motion.span
@@ -109,7 +109,7 @@ export function VideoShowcaseSection() {
               initial="hidden"
               animate={isVisible ? "visible" : "hidden"}
               variants={slideUp}
-              className="mt-8 text-balance text-center text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-5xl lg:text-7xl"
+              className="mt-8 text-balance text-center text-2xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-7xl"
             >
               Integrated Solutions for
               <br />
@@ -167,18 +167,18 @@ export function VideoShowcaseSection() {
         className="absolute bottom-0 left-0 right-0 z-10 border-t border-white/10 bg-black/40 backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-center px-6 py-4 md:px-10 lg:px-12">
-          <div className="flex items-center justify-center gap-8 text-sm md:gap-16">
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-white">60+</span>
-              <span className="text-white/50">Years in Business</span>
+          <div className="flex items-center justify-center gap-4 text-xs sm:gap-8 sm:text-sm md:gap-16">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="text-sm font-bold text-white sm:text-lg">60+</span>
+              <span className="text-white/50">Years</span>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="text-lg font-bold text-white">500+</span>
-              <span className="text-white/50">Products & Solutions</span>
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="text-sm font-bold text-white sm:text-lg">500+</span>
+              <span className="text-white/50">Products</span>
             </div>
-            <div className="hidden items-center gap-2 sm:flex">
-              <span className="text-lg font-bold text-white">4</span>
-              <span className="text-white/50">Business Divisions</span>
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="text-sm font-bold text-white sm:text-lg">4</span>
+              <span className="text-white/50">Divisions</span>
             </div>
           </div>
         </div>
