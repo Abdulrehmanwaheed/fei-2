@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 const stagger = [0.16, 1, 0.3, 1] as const;
@@ -21,6 +21,7 @@ export function VideoShowcaseSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -29,16 +30,14 @@ export function VideoShowcaseSection() {
         setIsVisible(visible);
         if (videoRef.current) {
           if (visible) {
-            videoRef.current.muted = true;
             videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
           } else {
             videoRef.current.pause();
-            videoRef.current.muted = true;
             setIsPlaying(false);
           }
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0.15 },
     );
 
     const el = sectionRef.current;
@@ -49,17 +48,22 @@ export function VideoShowcaseSection() {
     };
   }, []);
 
-  const togglePlay = () => {
+  const togglePlay = useCallback(() => {
     if (!videoRef.current) return;
     if (isPlaying) {
       videoRef.current.pause();
-      videoRef.current.muted = true;
       setIsPlaying(false);
     } else {
-      videoRef.current.muted = false;
       videoRef.current.play().then(() => setIsPlaying(true)).catch(() => {});
     }
-  };
+  }, [isPlaying]);
+
+  const toggleMute = useCallback(() => {
+    if (!videoRef.current) return;
+    const next = !isMuted;
+    videoRef.current.muted = next;
+    setIsMuted(next);
+  }, [isMuted]);
 
   return (
     <section ref={sectionRef} className="relative min-h-[70vh] overflow-hidden md:min-h-[80vh]">
@@ -69,7 +73,7 @@ export function VideoShowcaseSection() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="none"
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source src="/videos/fei-corporate.mp4" type="video/mp4" />
@@ -77,6 +81,23 @@ export function VideoShowcaseSection() {
 
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/40 to-black/60" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/20" />
+
+      <div className="absolute bottom-24 right-6 z-20 flex flex-col gap-3 md:bottom-28 md:right-8">
+        <button
+          onClick={togglePlay}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-200 hover:bg-white/20 active:scale-95"
+          aria-label={isPlaying ? "Pause video" : "Play video"}
+        >
+          {isPlaying ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
+        </button>
+        <button
+          onClick={toggleMute}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition-all duration-200 hover:bg-white/20 active:scale-95"
+          aria-label={isMuted ? "Unmute video" : "Mute video"}
+        >
+          {isMuted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+        </button>
+      </div>
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl items-center px-6 md:px-10 lg:px-12">
         <div className="w-full pt-24 pb-36 md:pt-32 md:pb-44">
